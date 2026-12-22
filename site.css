@@ -187,3 +187,17 @@ section{padding:44px 18px;max-width:1180px;margin:0 auto}
   .watch-grid,.vids{grid-template-columns:repeat(2,minmax(0,340px))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Homepage Red Lanterns teaser */
+.teaser{padding:22px 16px 0;max-width:1100px;margin:0 auto}
+.teaser-link{display:block;position:relative;border:3px solid #000;border-radius:10px;overflow:hidden;box-shadow:6px 6px 0 rgba(255,210,31,.28);background:#000}
+.teaser-video{display:block;width:100%;height:auto;aspect-ratio:720/406;object-fit:cover;background:#000}
+.teaser-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#f4f1e8;pointer-events:none}
+.teaser-title{font-family:"SprayTag",Impact,sans-serif;font-size:clamp(22px,4.2vw,40px);line-height:1}
+.teaser-cta{font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--y);color:#101216;border:2px solid #0a0b0d;border-radius:8px;padding:6px 10px;white-space:nowrap}
+/* Shows: coming soon */
+.soon{display:inline-block;font-family:"BeatStreet",sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#101216;background:var(--y);border:2px solid #0a0b0d;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.soon-banner{margin:14px 0 0}
+.soon-banner .soon{font-size:16px;padding:4px 10px;margin-left:0}
+/* Watch: vertical Short */
+.yt-lite.short,iframe.short{aspect-ratio:9/16;max-width:360px;margin:0 auto;width:100%}

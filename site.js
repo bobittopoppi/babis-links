@@ -40,3 +40,16 @@ document.querySelectorAll('.yt-lite').forEach(function(b){b.addEventListener('cl
       .then(function(){ btn.disabled = false; });
   });
 })();
+
+// Homepage teaser: autoplay muted loop, unless the visitor prefers reduced motion (then show the poster only)
+(function(){
+  var v=document.querySelector('.teaser-video');
+  if(!v) return;
+  var rm=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  function apply(){
+    if(rm && rm.matches){ v.removeAttribute('autoplay'); v.pause(); try{v.currentTime=0;}catch(e){} }
+    else { v.muted=true; v.setAttribute('autoplay',''); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  }
+  apply();
+  if(rm){ if(rm.addEventListener) rm.addEventListener('change',apply); else if(rm.addListener) rm.addListener(apply); }
+})();
