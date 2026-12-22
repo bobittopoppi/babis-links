@@ -200,4 +200,5 @@ section{padding:44px 18px;max-width:1180px;margin:0 auto}
 .soon-banner{margin:14px 0 0}
 .soon-banner .soon{font-size:16px;padding:4px 10px;margin-left:0}
 /* Watch: vertical Short */
-.yt-lite.short,iframe.short{aspect-ratio:9/16;max-width:360px;margin:0 auto;width:100%}
+.yt-lite.short,iframe.short{display:block;aspect-ratio:9/16;max-width:360px;max-height:none;margin:0 auto;width:100%;border:3px solid #000;border-radius:10px;box-shadow:none;background:#000}
+.track:has(> .yt-lite.short),.track:has(> iframe.short){align-self:start}

@@ -1,5 +1,5 @@
 // Tap-to-play YouTube videos
-document.querySelectorAll('.yt-lite').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title=b.dataset.title;f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;if(b.classList.contains('wide'))f.className='wide';f.loading='lazy';b.replaceWith(f);});});
+document.querySelectorAll('.yt-lite').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title=b.dataset.title;f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;if(b.classList.contains('wide'))f.className='wide';else if(b.classList.contains('short'))f.className='short';f.loading='lazy';b.replaceWith(f);});});
 
 // Fan email signup (same form as the link page)
 (function(){
