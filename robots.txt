@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bobittopoppi.github.io/babis-links/sitemap.xml
+Sitemap: https://babisthesoso.com/sitemap.xml
