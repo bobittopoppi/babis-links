@@ -14,28 +14,24 @@ document.querySelectorAll('.yt-lite').forEach(function(b){b.addEventListener('cl
     msg.className = 'msg err';
     msg.innerHTML = 'Could not send automatically. <a href="' + href + '">Tap here to sign up by email</a>.';
   }
-  if (/[?&]joined=1/.test(location.search)) { msg.className = 'msg ok'; msg.textContent = "You're on the list. Stay real."; }
   form.addEventListener('submit', function(e){
-    if (!window.fetch) return; // no-JS-like fallback: normal POST to FormSubmit
+    if (!window.fetch) return; // no fetch support: normal POST to the Google Form
     e.preventDefault();
     var email = document.getElementById('fanEmail').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.className='msg err'; msg.textContent='Please enter a valid email.'; return; }
     if (form._honey && form._honey.value) return;
     btn.disabled = true; msg.className='msg'; msg.textContent = 'Sending...';
-    var data = new FormData(form);
-    fetch('https://formsubmit.co/ajax/' + MAIL, {
+    var data = new URLSearchParams();
+    data.append('entry.1244182190', email);
+    data.append('entry.1048809056', document.getElementById('fanName').value.trim());
+    fetch(form.action, {
       method: 'POST',
-      headers: { 'Accept': 'application/json' },
+      mode: 'no-cors',
       body: data
-    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
-      .then(function(res){
-        var s = res.j && (res.j.success === true || res.j.success === 'true');
-        if (res.ok && s) {
-          form.reset(); msg.className='msg ok'; msg.textContent = "You're on the list. Stay real.";
-        } else if (res.j && /activat|confirm/i.test(JSON.stringify(res.j))) {
-          msg.className='msg ok'; msg.textContent = 'Thanks! Signup received.';
-        } else { fallback(email); }
-      })
+    }).then(function(){
+      // Google's reply is opaque in no-cors mode, so a resolved request counts as sent
+      form.reset(); msg.className='msg ok'; msg.textContent = "You're on the list. Stay real.";
+    })
       .catch(function(){ fallback(email); })
       .then(function(){ btn.disabled = false; });
   });
